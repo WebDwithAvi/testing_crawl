@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Crawler</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #007bff;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #output {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: #f0f0f0;
+      border-radius: 5px;
+      text-align: left;
+      white-space: pre-wrap;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid #ccc;
+    }
+
+    #loading {
+      color: #888;
+      font-style: italic;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🕷 Web Crawler</h2>
+
+  <input type="text" id="url" placeholder="Enter URL" size="50" />
+  <input type="number" id="iterations" placeholder="Iterations" min="1" value="1" />
+
+  <br/>
+  <button onclick="runScript('python')">▶ Run Python Script</button>
+  <button onclick="runScript('ruby')">▶ Run Ruby Script</button>
+
+  <div id="loading"></div>
+  <pre id="output"></pre>
+
+  <script>
+    function runScript(lang) {
+      const url = encodeURIComponent(document.getElementById('url').value);
+      const iterations = document.getElementById('iterations').value;
+
+      if (!url || !iterations) {
+        alert("Please enter both URL and iteration count.");
+        return;
+      }
+
+      document.getElementById('loading').innerText = `Running ${lang} script...`;
+      document.getElementById('output').innerText = "";
+
+      fetch(`http://localhost:5002/run/${lang}?url=${url}&iterations=${iterations}`)
+        .then(res => res.text())
+        .then(data => {
+          document.getElementById('loading').innerText = "";
+          document.getElementById('output').innerText = data;
+        })
+        .catch(err => {
+          document.getElementById('loading').innerText = "";
+          document.getElementById('output').innerText = "❌ Error: " + err;
+        });
+    }
+  </script>
+
+</body>
+</html>
